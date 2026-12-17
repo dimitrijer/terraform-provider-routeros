@@ -20,6 +20,18 @@ func ResourceIpNeighborDiscoverySettings() *schema.Resource {
 		MetaResourcePath: PropResourcePath("/ip/neighbor/discovery-settings"),
 		MetaId:           PropId(Id),
 
+		"add_dns_entries": {
+			Type:        schema.TypeBool,
+			Optional:    true,
+			Computed:    true,
+			Description: "Add DNS entries for discovered neighbors (RouterOS 7.22+).",
+		},
+		"add_dns_entries_suffix": {
+			Type:        schema.TypeString,
+			Optional:    true,
+			Computed:    true,
+			Description: "Domain suffix for DNS entries of discovered neighbors (RouterOS 7.22+).",
+		},
 		"discover_interface_list": {
 			Type:             schema.TypeString,
 			Optional:         true,
@@ -40,6 +52,18 @@ func ResourceIpNeighborDiscoverySettings() *schema.Resource {
 				"allows to communicate switch QoS settings and capabilities with other neighboring devices using LLDP. " +
 				"**Only applies to CRS3xx, CRS5xx, CCR2116 and CCR2216 devices.**",
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
+		"dying_gasp": {
+			Type:        schema.TypeBool,
+			Optional:    true,
+			Computed:    true,
+			Description: "Send an LLDP dying-gasp notification on power loss (RouterOS 7.22+).",
+		},
+		"lldp_med": {
+			Type:        schema.TypeBool,
+			Optional:    true,
+			Computed:    true,
+			Description: "Enable LLDP-MED (RouterOS 7.22+).",
 		},
 		"lldp_mac_phy_config": {
 			Type:     schema.TypeBool,
@@ -113,7 +137,7 @@ func ResourceIpNeighborDiscoverySettings() *schema.Resource {
 		DeleteContext: DefaultSystemDelete(resSchema),
 
 		Importer: &schema.ResourceImporter{
-			StateContext: ImportStateCustomContext(resSchema),
+			StateContext: schema.ImportStatePassthroughContext,
 		},
 
 		Schema: resSchema,
