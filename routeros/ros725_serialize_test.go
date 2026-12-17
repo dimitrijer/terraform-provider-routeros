@@ -176,3 +176,34 @@ func TestROS725_NewFieldsNotSentWhenUnset(t *testing.T) {
 		}
 	}
 }
+
+func TestROS725_RomonIdTransform(t *testing.T) {
+	withRouterOSVersion(t, "7.25.3")
+	r := ResourceToolRomon()
+
+	// Write: romon_id is sent as RouterOS `id`; unset secrets are never sent.
+	d := plannedData(t, r, map[string]interface{}{"enabled": true, "romon_id": "00:00:00:00:00:00"})
+	item, md := TerraformResourceDataToMikrotik(r.Schema, d)
+	if md.Path != "/tool/romon" {
+		t.Fatalf("path = %q", md.Path)
+	}
+	if item["id"] != "00:00:00:00:00:00" || item["enabled"] != "yes" {
+		t.Fatalf("unexpected request body: %v", item)
+	}
+	for _, f := range []string{"romon-id", "secrets", "current-id"} {
+		if _, ok := item[f]; ok {
+			t.Fatalf("%s must not be sent (item: %v)", f, item)
+		}
+	}
+
+	// Read: RouterOS `id` lands in romon_id.
+	d = plannedData(t, r, map[string]interface{}{})
+	if diags := MikrotikResourceDataToTerraform(MikrotikItem{
+		"enabled": "true", "id": "00:00:00:00:00:00", "current-id": "4C:5E:0C:EF:FA:B1", "secrets": "",
+	}, r.Schema, d); diags.HasError() {
+		t.Fatalf("unexpected diagnostics: %v", diags)
+	}
+	if d.Get("romon_id") != "00:00:00:00:00:00" || d.Get("current_id") != "4C:5E:0C:EF:FA:B1" || d.Get("enabled") != true {
+		t.Fatalf("read mismatch: romon_id=%v current_id=%v enabled=%v", d.Get("romon_id"), d.Get("current_id"), d.Get("enabled"))
+	}
+}
