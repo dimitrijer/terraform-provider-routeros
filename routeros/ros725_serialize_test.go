@@ -207,3 +207,17 @@ func TestROS725_RomonIdTransform(t *testing.T) {
 		t.Fatalf("read mismatch: romon_id=%v current_id=%v enabled=%v", d.Get("romon_id"), d.Get("current_id"), d.Get("enabled"))
 	}
 }
+
+// routeros_ip_proxy attributes are Optional+Computed: only configured ones are sent.
+func TestROS725_ProxySendsOnlyConfigured(t *testing.T) {
+	withRouterOSVersion(t, "7.25.3")
+	r := ResourceIpProxy()
+	d := plannedData(t, r, map[string]interface{}{"enabled": true, "src_address": "192.168.87.3"})
+	item, md := TerraformResourceDataToMikrotik(r.Schema, d)
+	if md.Path != "/ip/proxy" || item["enabled"] != "yes" || item["src-address"] != "192.168.87.3" {
+		t.Fatalf("unexpected request: %s %v", md.Path, item)
+	}
+	if len(item) != 2 {
+		t.Fatalf("only configured attributes may be sent, got %v", item)
+	}
+}
