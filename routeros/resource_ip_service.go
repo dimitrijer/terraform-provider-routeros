@@ -178,9 +178,18 @@ func ResourceIpService() *schema.Resource {
 
 // resourceIpServiceRead Read filtered to the static (non-dynamic) row only,
 // keyed by the resource's `.id` set during create/import.
+//
+// States written by earlier provider versions carry the service name (e.g.
+// "www") as the resource id. Those are looked up by name instead, and the id
+// is rewritten to the row's `.id` below, so existing state migrates on the
+// first refresh instead of the resource silently dropping out of state.
 func resourceIpServiceRead(ctx context.Context, s map[string]*schema.Schema, d *schema.ResourceData, m interface{}) diag.Diagnostics {
+	filter := ".id=" + d.Id()
+	if !strings.HasPrefix(d.Id(), "*") {
+		filter = "name=" + d.Id()
+	}
 	res, err := ReadItemsFiltered(
-		[]string{".id=" + d.Id(), "dynamic=false"},
+		[]string{filter, "dynamic=false"},
 		"/ip/service", m.(Client),
 	)
 	if err != nil {
