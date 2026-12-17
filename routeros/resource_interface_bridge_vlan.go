@@ -51,6 +51,11 @@ func ResourceInterfaceBridgeVlan() *schema.Resource {
 		},
 		KeyDisabled: PropDisabledRw,
 		KeyDynamic:  PropDynamicRo,
+		"managed": {
+			Type:        schema.TypeBool,
+			Computed:    true,
+			Description: "Whether the VLAN entry is managed by another RouterOS facility. Available in RouterOS starting from version 7.22.",
+		},
 		"mvrp_forbidden": {
 			Type:     schema.TypeList,
 			Optional: true,

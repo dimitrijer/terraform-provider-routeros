@@ -46,6 +46,16 @@ func ResourceDhcpServerLease() *schema.Resource {
 			Computed:    true,
 			Description: "Actual dhcp server, which serves this client.",
 		},
+		"active_agent_circuit_id": {
+			Type:        schema.TypeString,
+			Computed:    true,
+			Description: "Circuit ID of the DHCP relay agent for the active lease.",
+		},
+		"active_agent_remote_id": {
+			Type:        schema.TypeString,
+			Computed:    true,
+			Description: "Remote ID of the DHCP relay agent for the active lease.",
+		},
 		"agent_circuit_id": {
 			Type:     schema.TypeString,
 			Computed: true,

@@ -10,7 +10,14 @@ func ResourceInterfaceVlan() *schema.Resource {
 		MetaResourcePath: PropResourcePath("/interface/vlan"),
 		MetaId:           PropId(Id),
 
-		KeyArp:                     PropArpRw,
+		KeyArp: PropArpRw,
+		"arp_accept": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Computed:         true,
+			Description:      "Whether to accept gratuitous ARP replies that create new ARP entries. Available in RouterOS starting from version 7.22.",
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 		KeyArpTimeout:              PropArpTimeoutRw,
 		KeyComment:                 PropCommentRw,
 		KeyDisabled:                PropDisabledRw,

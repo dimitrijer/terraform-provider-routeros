@@ -421,12 +421,31 @@ func ResourceInterfaceBridgePort() *schema.Resource {
 				"This property only has effect when vlan-filtering is set to yes.",
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
+		"managed": {
+			Type:        schema.TypeBool,
+			Computed:    true,
+			Description: "Whether the port is managed by another RouterOS facility. Available in RouterOS starting from version 7.22.",
+		},
 		"trusted": {
 			Type:     schema.TypeBool,
 			Optional: true,
 			Description: "When enabled, it allows to forward DHCP packets towards DHCP server through this port. " +
 				"Mainly used to limit unauthorized servers to provide malicious information for users. " +
 				"This property only has effect when dhcp-snooping is set to yes.",
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
+		"trusted_arp": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Computed:         true,
+			Description:      "Whether to trust ARP packets received on this port. Available in RouterOS starting from version 7.22.",
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
+		"trusted_dhcpv6": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Computed:         true,
+			Description:      "Whether to trust DHCPv6 server packets received on this port (DHCPv6 snooping). Available in RouterOS starting from version 7.22.",
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
 		"trusted_ra": {

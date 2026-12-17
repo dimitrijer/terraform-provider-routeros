@@ -75,9 +75,10 @@ func ResourceDhcpServerNetwork() *schema.Resource {
 		"netmask": {
 			Type:     schema.TypeInt,
 			Optional: true,
-			Default:  0,
+			Computed: true,
 			Description: "The actual network mask is to be used by the DHCP client. If set to '0' - netmask from " +
-				"network address will be used.",
+				"network address will be used. RouterOS 7.25 omits the property when unset, so leaving it " +
+				"out of the configuration keeps the device value.",
 			ValidateFunc: validation.IntBetween(0, 32),
 		},
 		"next_server": {

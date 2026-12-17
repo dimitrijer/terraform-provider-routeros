@@ -44,6 +44,13 @@ func ResourceInterfaceBridge() *schema.Resource {
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
 		KeyComment: PropCommentRw,
+		"dhcpv6_snooping": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Computed:         true,
+			Description:      "Enables DHCPv6 snooping on the bridge. Available in RouterOS starting from version 7.22.",
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 		"dhcp_snooping": {
 			Type:     schema.TypeBool,
 			Optional: true,
@@ -214,12 +221,31 @@ func ResourceInterfaceBridge() *schema.Resource {
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
 		KeyName: PropNameForceNewRw,
+		"managed": {
+			Type:        schema.TypeBool,
+			Computed:    true,
+			Description: "Whether the bridge is managed by another RouterOS facility. Available in RouterOS starting from version 7.22.",
+		},
 		"mlag_heartbeat": {
 			Type:             schema.TypeString,
 			Optional:         true,
 			Computed:         true,
 			Description:      "Bridge-level MLAG heartbeat interval. Available in RouterOS starting from version 7.22.",
 			DiffSuppressFunc: TimeEqual,
+		},
+		"mlag_init_delay": {
+			Type:             schema.TypeString,
+			Optional:         true,
+			Computed:         true,
+			Description:      "Bridge-level MLAG initial delay before bringing MLAG ports up. Available in RouterOS starting from version 7.22.",
+			DiffSuppressFunc: TimeEqual,
+		},
+		"mlag_lacp_fallback": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Computed:         true,
+			Description:      "Bridge-level MLAG LACP fallback. Available in RouterOS starting from version 7.22.",
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
 		"mlag_peer_port": {
 			Type:        schema.TypeString,
