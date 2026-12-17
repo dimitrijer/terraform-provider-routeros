@@ -34,6 +34,11 @@ func ResourceSystemLogging() *schema.Resource {
 		MetaResourcePath: PropResourcePath("/system/logging"),
 		MetaId:           PropId(Id),
 
+		"managed": {
+			Type:        schema.TypeBool,
+			Computed:    true,
+			Description: "Whether the entry is managed by another RouterOS facility.",
+		},
 		"action": {
 			Type:        schema.TypeString,
 			Required:    true,

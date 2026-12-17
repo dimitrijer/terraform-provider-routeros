@@ -59,6 +59,17 @@ func ResourceIpSSHServer() *schema.Resource {
 			ValidateFunc:     validation.IntInSlice([]int{1024, 1536, 2048, 4096, 8192}),
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
+		"host_key_fingerprint": {
+			Type:        schema.TypeString,
+			Computed:    true,
+			Description: "Fingerprint of the SSH host key.",
+		},
+		"known_hosts_trusted_subnets": {
+			Type:        schema.TypeString,
+			Optional:    true,
+			Computed:    true,
+			Description: "Subnets whose SSH host keys are trusted without known-hosts validation (RouterOS 7.25+).",
+		},
 		"host_key_type": {
 			Type:             schema.TypeString,
 			Optional:         true,

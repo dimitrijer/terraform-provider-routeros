@@ -32,6 +32,11 @@ func ResourceSystemLoggingAction() *schema.Resource {
 		MetaId:           PropId(Id),
 		MetaSkipFields:   PropSkipFields("add_topics_string", "script"),
 
+		"managed": {
+			Type:        schema.TypeBool,
+			Computed:    true,
+			Description: "Whether the entry is managed by another RouterOS facility.",
+		},
 		"bsd_syslog": {
 			Type:        schema.TypeBool,
 			Optional:    true,

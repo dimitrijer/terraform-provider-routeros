@@ -124,6 +124,12 @@ func ResourceInterfaceEthernet() *schema.Resource {
 			Default value is 'yes' because older NICs do not support it. (only applicable to x86)`,
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
+		"arp_accept": {
+			Type:        schema.TypeBool,
+			Optional:    true,
+			Computed:    true,
+			Description: "Whether to accept gratuitous ARP replies that create new ARP entries.",
+		},
 		"factory_name": {
 			Type:        schema.TypeString,
 			Required:    true,
@@ -352,7 +358,17 @@ func readEthernetInterface(ctx context.Context, s map[string]*schema.Schema, d *
 		}
 	}
 	s = updateSchemaWithRouterCapabilities(s, ethernetInterface)
-	return DefaultRead(s)(ctx, d, m)
+	if diags := DefaultRead(s)(ctx, d, m); diags.HasError() {
+		return diags
+	}
+	// factory_name is RouterOS `default-name`; populate it on read so imported
+	// interfaces do not show a spurious `+ factory_name` diff.
+	if v, ok := ethernetInterface["default-name"]; ok && v != "" {
+		if err := d.Set("factory_name", v); err != nil {
+			return diag.FromErr(err)
+		}
+	}
+	return nil
 }
 
 // updateEthernetInterface searches for the interface and disables fields not supported by the router instance

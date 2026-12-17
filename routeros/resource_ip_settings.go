@@ -38,6 +38,18 @@ func ResourceIpSettings() *schema.Resource {
 		MetaSkipFields: PropSkipFields("ipv4_fast_path_active", "ipv4_fast_path_bytes", "ipv4_fast_path_packets",
 			"ipv4_fasttrack_active", "ipv4_fasttrack_bytes", "ipv4_fasttrack_packets"),
 
+		"ipv4_fragment_time": {
+			Type:        schema.TypeString,
+			Optional:    true,
+			Computed:    true,
+			Description: "Reassembly timeout for IPv4 fragments (RouterOS 7.25+).",
+		},
+		"ipv4_high_fragment_thresh": {
+			Type:        schema.TypeString,
+			Optional:    true,
+			Computed:    true,
+			Description: "Maximum memory used to reassemble IPv4 fragments (RouterOS 7.25+).",
+		},
 		"accept_redirects": {
 			Type:     schema.TypeBool,
 			Optional: true,
