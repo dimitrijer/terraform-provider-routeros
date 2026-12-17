@@ -8,7 +8,6 @@ import (
 /*
      {
     ".id": "*1",
-    "add-path-out": "none",
     "address-families": "ip",
     "as": "65521/1",
     "as-override": "true",
@@ -71,13 +70,6 @@ func ResourceRoutingBgpConnection() *schema.Resource {
 		MetaId:             PropId(Id),
 		MetaSetUnsetFields: PropSetUnsetFields("hold_time", "keepalive_time"),
 
-		"add_path_out": {
-			Type:         schema.TypeString,
-			Optional:     true,
-			Description:  "",
-			Default:      "none",
-			ValidateFunc: validation.StringInSlice([]string{"all", "none"}, false),
-		},
 		"address_families": {
 			Type:     schema.TypeString,
 			Optional: true,

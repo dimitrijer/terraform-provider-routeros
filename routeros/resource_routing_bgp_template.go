@@ -9,7 +9,6 @@ import (
 {
 	".about": "invalid value '0.0.0.0' of 'router-id'",
 	".id": "*2",
-	"add-path-out": "all",
 	"address-families": "ip,ipv6,l2vpn,l2vpn-cisco,vpnv4",
 	"as": "65000",
 	"as-override": "true",
@@ -57,13 +56,6 @@ func ResourceRoutingBgpTemplate() *schema.Resource {
 		MetaResourcePath: PropResourcePath("/routing/bgp/template"),
 		MetaId:           PropId(Id),
 
-		"add_path_out": {
-			Type:         schema.TypeString,
-			Optional:     true,
-			Description:  "",
-			Default:      "none",
-			ValidateFunc: validation.StringInSlice([]string{"all", "none"}, false),
-		},
 		"address_families": {
 			Type:     schema.TypeString,
 			Optional: true,
